@@ -45,7 +45,8 @@ function install_jetbrains_ide() {
 print_header "Install packages"
 sudo apt update
 sudo apt upgrade -y
-sudo apt install -y git vim terminator curl gcc build-essential fish btop gnupg software-properties-common libcunit1-dev
+sudo apt install -y git vim terminator curl gcc build-essential fish btop gnupg \
+  software-properties-common libcunit1-dev ripgrep fd-find tree-sitter-cli xclip
 echo ""
 
 print_header "Install neovim"
