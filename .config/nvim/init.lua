@@ -190,6 +190,11 @@ do
   end
   vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright split' end, { desc = '[T]erminal horizontal' })
   vim.keymap.set('n', '<leader>tv', function() toggle_terminal 'botright vsplit' end, { desc = '[T]erminal [V]ertical' })
+
+  -- Show the file name above each split
+  -- vim.api.nvim_create_autocmd('BufWinEnter', {
+  --  callback = function() vim.wo.winbar = vim.bo.buftype == '' and ' %t %m' or '' end,
+  -- })
 end
 
 -- ============================================================
@@ -379,6 +384,7 @@ do
   vim.api.nvim_set_hl(0, 'LineNr', { fg = '#a4a4a4' })
   vim.api.nvim_set_hl(0, 'CursorLineNr', { fg = '#ffffff' })
   vim.api.nvim_set_hl(0, 'CursorLine', { bg = '#000066' })
+  vim.api.nvim_set_hl(0, 'MatchParen', { fg = '#ffff00', bold = true })
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -416,7 +422,13 @@ do
   -- - sd'   - [S]urround [D]elete [']quotes
   -- - sr)'  - [S]urround [R]eplace [)] [']
   require('mini.surround').setup()
-  require('mini.tabline').setup()
+  vim.pack.add { { src = gh 'akinsho/bufferline.nvim', version = vim.version.range '*' } }
+  require('bufferline').setup {
+    options = {
+      offsets = { { filetype = 'neo-tree', text = 'Files', text_align = 'left', separator = true } },
+      custom_filter = function(buf) return vim.api.nvim_buf_get_name(buf) ~= '' end, -- hide [No Name]
+    },
+  }
 
   -- Simple and easy statusline.
   --  You could remove this setup call if you don't like it,
@@ -680,7 +692,7 @@ do
   local servers = {
     -- clangd = {},
     -- gopls = {},
-    -- pyright = {},
+    -- pyright =r {},
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:

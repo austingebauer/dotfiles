@@ -1,31 +1,14 @@
 diff --git a/.config/nvim/init.lua b/.config/nvim/init.lua
-index 7295e82..a2ae64f 100644
+index a2ae64f..7eddf21 100644
 --- a/.config/nvim/init.lua
 +++ b/.config/nvim/init.lua
-@@ -376,22 +376,10 @@ do
-   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-   vim.cmd.colorscheme 'murphy'
-   -- JetBrains High Contrast colors on top of murphy
--  for group, hl in pairs {
--    Normal = { fg = '#ebebeb', bg = '#000000' }, -- keep murphy's black background
--    Identifier = { fg = '#ebebeb' },
--    Comment = { fg = '#7ec3e6' },
--    Statement = { fg = '#ed864a' },
--    Type = { fg = '#ed864a' },
--    Function = { fg = '#ffcf40' },
--    String = { fg = '#54b33e' },
--    PreProc = { fg = '#a9b837' },
--    Number = { fg = '#33ccff' },
--    LineNr = { fg = '#a4a4a4' },
--    CursorLineNr = { fg = '#ffffff' },
--    CursorLine = { bg = '#000066' },
--  } do
--    vim.api.nvim_set_hl(0, group, hl)
--  end
-+  vim.api.nvim_set_hl(0, 'Comment', { fg = '#7ec3e6' })
-+  vim.api.nvim_set_hl(0, 'LineNr', { fg = '#a4a4a4' })
-+  vim.api.nvim_set_hl(0, 'CursorLineNr', { fg = '#ffffff' })
-+  vim.api.nvim_set_hl(0, 'CursorLine', { bg = '#000066' })
+@@ -417,7 +417,8 @@ do
+   -- - sd'   - [S]urround [D]elete [']quotes
+   -- - sr)'  - [S]urround [R]eplace [)] [']
+   require('mini.surround').setup()
+-  require('mini.tabline').setup()
++  vim.pack.add { { src = gh 'akinsho/bufferline.nvim', version = vim.version.range '*' } }
++  require('bufferline').setup {}
  
-   -- Highlight todo, notes, etc in comments
-   vim.pack.add { gh 'folke/todo-comments.nvim' }
+   -- Simple and easy statusline.
+   --  You could remove this setup call if you don't like it,

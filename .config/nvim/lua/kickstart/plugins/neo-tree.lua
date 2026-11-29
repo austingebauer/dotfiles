@@ -21,3 +21,11 @@ require('neo-tree').setup {
     },
   },
 }
+
+-- Always open the tree on startup (but not for git commit messages)
+vim.api.nvim_create_autocmd('VimEnter', {
+  callback = function()
+    if vim.bo.filetype:match '^git' then return end
+    vim.cmd(vim.fn.argc() == 0 and 'Neotree focus' or 'Neotree show')
+  end,
+})

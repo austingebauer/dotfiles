@@ -103,7 +103,7 @@ fi
 echo ""
 
 print_header "Set peripherals settings"
-gsettings set org.gnome.desktop.peripherals.keyboard repeat-interval 20
+gsettings set org.gnome.desktop.peripherals.keyboard repeat-interval 25
 gsettings get org.gnome.desktop.peripherals.keyboard repeat-interval
 gsettings set org.gnome.desktop.peripherals.keyboard delay 200
 gsettings get org.gnome.desktop.peripherals.keyboard delay
