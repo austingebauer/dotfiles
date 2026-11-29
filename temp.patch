@@ -1,14 +1,15 @@
 diff --git a/.config/nvim/init.lua b/.config/nvim/init.lua
-index a2ae64f..7eddf21 100644
+index d9ec173..a574d8c 100644
 --- a/.config/nvim/init.lua
 +++ b/.config/nvim/init.lua
-@@ -417,7 +417,8 @@ do
-   -- - sd'   - [S]urround [D]elete [']quotes
-   -- - sr)'  - [S]urround [R]eplace [)] [']
-   require('mini.surround').setup()
--  require('mini.tabline').setup()
-+  vim.pack.add { { src = gh 'akinsho/bufferline.nvim', version = vim.version.range '*' } }
-+  require('bufferline').setup {}
+@@ -996,5 +996,10 @@ end
+ -- Shared Vim/IdeaVim/Neovim config
+ vim.cmd.source(vim.fn.expand('~/.vimrc'))
  
-   -- Simple and easy statusline.
-   --  You could remove this setup call if you don't like it,
++-- Close the current tab but keep the window, showing the previous tab
++-- (overrides the plain :bdelete mapping from .vimrc)
++require('mini.bufremove').setup()
++vim.keymap.set('n', '<C-w>', function() MiniBufremove.delete() end, { desc = 'Close tab' })
++
+ -- The line beneath this is called `modeline`. See `:help modeline`
+ -- vim: ts=2 sts=2 sw=2 et

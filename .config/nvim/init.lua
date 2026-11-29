@@ -188,13 +188,9 @@ do
     end
     vim.cmd 'startinsert'
   end
-  vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright split' end, { desc = '[T]erminal horizontal' })
-  vim.keymap.set('n', '<leader>tv', function() toggle_terminal 'botright vsplit' end, { desc = '[T]erminal [V]ertical' })
+  -- vim.keymap.set('n', '<leader>tv', function() toggle_terminal 'botright vsplit' end, { desc = '[T]erminal [V]ertical' })
+  vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright 20split' end, { desc = '[T]erminal horizontal' })
 
-  -- Show the file name above each split
-  -- vim.api.nvim_create_autocmd('BufWinEnter', {
-  --  callback = function() vim.wo.winbar = vim.bo.buftype == '' and ' %t %m' or '' end,
-  -- })
 end
 
 -- ============================================================
@@ -995,6 +991,11 @@ end
 
 -- Shared Vim/IdeaVim/Neovim config
 vim.cmd.source(vim.fn.expand('~/.vimrc'))
+
+-- Close the current tab but keep the window, showing the previous tab
+-- (overrides the plain :bdelete mapping from .vimrc)
+require('mini.bufremove').setup()
+vim.keymap.set('n', '<C-w>', function() MiniBufremove.delete() end, { desc = 'Close tab' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
