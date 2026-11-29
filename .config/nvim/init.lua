@@ -376,22 +376,10 @@ do
   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
   vim.cmd.colorscheme 'murphy'
   -- JetBrains High Contrast colors on top of murphy
-  for group, hl in pairs {
-    Normal = { fg = '#ebebeb', bg = '#000000' }, -- keep murphy's black background
-    Identifier = { fg = '#ebebeb' },
-    Comment = { fg = '#7ec3e6' },
-    Statement = { fg = '#ed864a' },
-    Type = { fg = '#ed864a' },
-    Function = { fg = '#ffcf40' },
-    String = { fg = '#54b33e' },
-    PreProc = { fg = '#a9b837' },
-    Number = { fg = '#33ccff' },
-    LineNr = { fg = '#a4a4a4' },
-    CursorLineNr = { fg = '#ffffff' },
-    CursorLine = { bg = '#000066' },
-  } do
-    vim.api.nvim_set_hl(0, group, hl)
-  end
+  vim.api.nvim_set_hl(0, 'Comment', { fg = '#7ec3e6' })
+  vim.api.nvim_set_hl(0, 'LineNr', { fg = '#a4a4a4' })
+  vim.api.nvim_set_hl(0, 'CursorLineNr', { fg = '#ffffff' })
+  vim.api.nvim_set_hl(0, 'CursorLine', { bg = '#000066' })
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
