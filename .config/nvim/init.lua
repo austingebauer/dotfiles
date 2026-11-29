@@ -375,9 +375,23 @@ do
   -- Like many other themes, this one has different styles, and you could load
   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
   vim.cmd.colorscheme 'murphy'
-  vim.api.nvim_set_hl(0, 'Comment', { fg = '#87ff87' }) -- murphy's light green
-  vim.api.nvim_set_hl(0, 'LineNr', { fg = '#808080' }) -- gray
-  vim.api.nvim_set_hl(0, 'CursorLineNr', { fg = '#808080' })
+  -- JetBrains High Contrast colors on top of murphy
+  for group, hl in pairs {
+    Normal = { fg = '#ebebeb', bg = '#000000' }, -- keep murphy's black background
+    Identifier = { fg = '#ebebeb' },
+    Comment = { fg = '#7ec3e6' },
+    Statement = { fg = '#ed864a' },
+    Type = { fg = '#ed864a' },
+    Function = { fg = '#ffcf40' },
+    String = { fg = '#54b33e' },
+    PreProc = { fg = '#a9b837' },
+    Number = { fg = '#33ccff' },
+    LineNr = { fg = '#a4a4a4' },
+    CursorLineNr = { fg = '#ffffff' },
+    CursorLine = { bg = '#000066' },
+  } do
+    vim.api.nvim_set_hl(0, group, hl)
+  end
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
