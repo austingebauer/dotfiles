@@ -1,15 +1,23 @@
-diff --git a/.config/nvim/init.lua b/.config/nvim/init.lua
-index d9ec173..a574d8c 100644
---- a/.config/nvim/init.lua
-+++ b/.config/nvim/init.lua
-@@ -996,5 +996,10 @@ end
- -- Shared Vim/IdeaVim/Neovim config
- vim.cmd.source(vim.fn.expand('~/.vimrc'))
+diff --git a/.config/nvim/lua/kickstart/plugins/neo-tree.lua b/.config/nvim/lua/kickstart/plugins/neo-tree.lua
+index 033f435..cc9eadf 100644
+--- a/.config/nvim/lua/kickstart/plugins/neo-tree.lua
++++ b/.config/nvim/lua/kickstart/plugins/neo-tree.lua
+@@ -7,7 +7,7 @@ vim.pack.add {
+   'https://github.com/MunifTanjim/nui.nvim',
+ }
  
-+-- Close the current tab but keep the window, showing the previous tab
-+-- (overrides the plain :bdelete mapping from .vimrc)
-+require('mini.bufremove').setup()
-+vim.keymap.set('n', '<C-w>', function() MiniBufremove.delete() end, { desc = 'Close tab' })
-+
- -- The line beneath this is called `modeline`. See `:help modeline`
- -- vim: ts=2 sts=2 sw=2 et
+-vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
++vim.keymap.set('n', '<leader>e', '<Cmd>Neotree reveal<CR>', { desc = 'File [E]xplorer', silent = true })
+ 
+ require('neo-tree').setup {
+   filesystem = {
+@@ -16,7 +16,8 @@ require('neo-tree').setup {
+     },
+     window = {
+       mappings = {
+-        ['\\'] = 'close_window',
++        ['<leader>e'] = 'close_window',
++        ['<space>'] = 'none',
+       },
+     },
+   },
