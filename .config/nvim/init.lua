@@ -23,8 +23,7 @@ do
   -- Make line numbers default
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
-  --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -189,7 +188,7 @@ do
     end
     vim.cmd 'startinsert'
   end
-  vim.keymap.set('n', '<leader>th', function() toggle_terminal 'botright split' end, { desc = '[T]erminal [H]orizontal' })
+  vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright split' end, { desc = '[T]erminal horizontal' })
   vim.keymap.set('n', '<leader>tv', function() toggle_terminal 'botright vsplit' end, { desc = '[T]erminal [V]ertical' })
 end
 
