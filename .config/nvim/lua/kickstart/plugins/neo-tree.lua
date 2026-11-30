@@ -7,7 +7,7 @@ vim.pack.add {
   'https://github.com/MunifTanjim/nui.nvim',
 }
 
-vim.keymap.set('n', '<leader>e', '<Cmd>Neotree reveal<CR>', { desc = 'File [E]xplorer', silent = true })
+vim.keymap.set('n', '<C-e>', '<Cmd>Neotree reveal<CR>', { desc = 'File explorer', silent = true })
 
 require('neo-tree').setup {
   filesystem = {
@@ -16,8 +16,7 @@ require('neo-tree').setup {
     },
     window = {
       mappings = {
-        ['<leader>e'] = 'close_window',
-        ['<space>'] = 'none',
+        ['<C-e>'] = 'close_window',
       },
     },
   },
