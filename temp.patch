@@ -1,23 +1,17 @@
-diff --git a/.config/nvim/lua/kickstart/plugins/neo-tree.lua b/.config/nvim/lua/kickstart/plugins/neo-tree.lua
-index 033f435..cc9eadf 100644
---- a/.config/nvim/lua/kickstart/plugins/neo-tree.lua
-+++ b/.config/nvim/lua/kickstart/plugins/neo-tree.lua
-@@ -7,7 +7,7 @@ vim.pack.add {
-   'https://github.com/MunifTanjim/nui.nvim',
- }
- 
--vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
-+vim.keymap.set('n', '<leader>e', '<Cmd>Neotree reveal<CR>', { desc = 'File [E]xplorer', silent = true })
- 
- require('neo-tree').setup {
-   filesystem = {
-@@ -16,7 +16,8 @@ require('neo-tree').setup {
+diff --git a/.config/nvim/init.lua b/.config/nvim/init.lua
+index 44b8d6a..def651b 100644
+--- a/.config/nvim/init.lua
++++ b/.config/nvim/init.lua
+@@ -508,6 +508,12 @@ do
+     --   },
+     -- },
+     -- pickers = {}
++    defaults = { file_ignore_patterns = { '%.git/' } },
++    pickers = {
++      find_files = { hidden = true },
++      live_grep = { additional_args = { '--hidden' } },
++      grep_string = { additional_args = { '--hidden' } },
++    },
+     extensions = {
+       ['ui-select'] = { require('telescope.themes').get_dropdown() },
      },
-     window = {
-       mappings = {
--        ['\\'] = 'close_window',
-+        ['<leader>e'] = 'close_window',
-+        ['<space>'] = 'none',
-       },
-     },
-   },
