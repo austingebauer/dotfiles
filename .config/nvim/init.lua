@@ -189,7 +189,7 @@ do
     vim.cmd 'startinsert'
   end
   -- vim.keymap.set('n', '<leader>tv', function() toggle_terminal 'botright vsplit' end, { desc = '[T]erminal [V]ertical' })
-  vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright 20split' end, { desc = '[T]erminal horizontal' })
+  -- vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright 20split' end, { desc = '[T]erminal horizontal' })
   vim.keymap.set({ 'n', 't' }, '<C-t>', function() toggle_terminal 'botright 20split' end, { desc = 'Toggle terminal' })
 
   -- Auto save files when lose focus or buffer leave
@@ -205,6 +205,17 @@ do
       if vim.bo.buftype == 'terminal' then vim.cmd 'startinsert' end
     end,
   })
+
+  -- Search and navigation for todos
+  vim.keymap.set('n', ']t', function() require('todo-comments').jump_next() end, { desc = 'Next todo comment' })
+  vim.keymap.set('n', '[t', function() require('todo-comments').jump_prev() end, { desc = 'Previous todo comment' })
+  vim.keymap.set('n', '<leader>st', '<cmd>TodoTelescope<CR>', { desc = '[S]earch [T]odos' })
+
+  -- Toggle comments in addition to gc, gcc, gc3j
+  for _, key in ipairs { '<C-/>', '<C-_>' } do
+    vim.keymap.set('n', key, 'gcc', { remap = true, desc = 'Toggle comment' })
+    vim.keymap.set('v', key, 'gc', { remap = true, desc = 'Toggle comment' })
+  end
 end
 
 -- ============================================================
