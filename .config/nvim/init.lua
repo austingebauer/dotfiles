@@ -190,7 +190,11 @@ do
   end
   -- vim.keymap.set('n', '<leader>tv', function() toggle_terminal 'botright vsplit' end, { desc = '[T]erminal [V]ertical' })
   vim.keymap.set('n', '<leader>t', function() toggle_terminal 'botright 20split' end, { desc = '[T]erminal horizontal' })
+  vim.keymap.set({ 'n', 't' }, '<C-t>', function() toggle_terminal 'botright 20split' end, { desc = 'Toggle terminal' })
 
+  -- Auto save files when lose focus or buffer leave
+  vim.o.autowriteall = true
+  vim.api.nvim_create_autocmd({ 'FocusLost', 'BufLeave' }, { command = 'silent! wall' })
 end
 
 -- ============================================================
