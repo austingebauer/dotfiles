@@ -198,6 +198,13 @@ do
 
   -- Terminal mode navigation back to code
   vim.keymap.set('t', '<C-k>', '<Cmd>wincmd k<CR>', { desc = 'Move focus to the upper window' })
+
+  -- Start typing whenever you enter a terminal window
+  vim.api.nvim_create_autocmd({ 'WinEnter', 'BufEnter' }, {
+    callback = function()
+      if vim.bo.buftype == 'terminal' then vim.cmd 'startinsert' end
+    end,
+  })
 end
 
 -- ============================================================
