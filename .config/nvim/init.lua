@@ -195,6 +195,9 @@ do
   -- Auto save files when lose focus or buffer leave
   vim.o.autowriteall = true
   vim.api.nvim_create_autocmd({ 'FocusLost', 'BufLeave' }, { command = 'silent! wall' })
+
+  -- Terminal mode navigation back to code
+  vim.keymap.set('t', '<C-k>', '<Cmd>wincmd k<CR>', { desc = 'Move focus to the upper window' })
 end
 
 -- ============================================================
